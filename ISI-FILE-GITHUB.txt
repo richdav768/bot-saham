@@ -1,0 +1,78 @@
+name: Bot Saham
+
+on:
+  workflow_dispatch:
+    inputs:
+      perintah:
+        description: "sekali = pengecekan biasa, cek = tes semua sumber data, telegram-test = kirim contoh ke Telegram"
+        default: sekali
+        type: choice
+        options: [sekali, cek, telegram-test]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-saham-${{ inputs.perintah || 'sekali' }}
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Ambil catatan bot
+        run: |
+          mkdir -p data
+          for i in 1 2 3; do
+            set +e
+            git ls-remote --exit-code --heads origin catatan > /dev/null
+            kode=$?
+            set -e
+            if [ "$kode" = "2" ]; then echo "Belum ada catatan. Ini putaran pertama."; exit 0; fi
+            if [ "$kode" = "0" ] && git fetch -q --depth=1 origin catatan && git show FETCH_HEAD:catatan.bin > data/catatan.bin; then
+              cp data/catatan.bin "$RUNNER_TEMP/catatan-lama.bin"
+              exit 0
+            fi
+            sleep 5
+          done
+          rm -f data/catatan.bin
+          echo "Catatan tidak bisa dibaca. Berhenti supaya catatan lama tidak tertimpa."
+          exit 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Pasang library
+        run: pip install -q --disable-pip-version-check -r requirements.txt
+
+      - name: Jalankan bot
+        id: jalan
+        timeout-minutes: 18
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INDEXALPHA_API_KEY: ${{ secrets.INDEXALPHA_API_KEY }}
+          KUNCI_CATATAN: "1"
+          PYTHONUNBUFFERED: "1"
+          PERINTAH: ${{ inputs.perintah || 'sekali' }}
+        run: python bot.py "$PERINTAH"
+
+      - name: Simpan catatan bot
+        if: always() && steps.jalan.outcome != '' && steps.jalan.outcome != 'skipped' && (inputs.perintah || 'sekali') == 'sekali'
+        run: |
+          [ -s data/catatan.bin ] || exit 0
+          if cmp -s data/catatan.bin "$RUNNER_TEMP/catatan-lama.bin"; then echo "Tidak ada perubahan."; exit 0; fi
+          isi=$(git hash-object -w --no-filters data/catatan.bin)
+          pohon=$(printf '100644 blob %s\tcatatan.bin\n' "$isi" | git mktree)
+          commit=$(git -c user.name=bot-saham -c user.email=bot-saham@users.noreply.github.com commit-tree "$pohon" -m "catatan bot")
+          for i in 1 2 3; do
+            git push -q -f origin "$commit:refs/heads/catatan" && exit 0
+            sleep 5
+          done
+          exit 1

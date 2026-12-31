@@ -1,0 +1,38 @@
+{
+ "1-notif-otomatis": [
+  "🔴 ALASAN BELI RUSAK: ABCD\n🎯 Alasanmu: \"laba tumbuh di atas 10%\"\n📉 Kuartal 2: tumbuh 4%\n📉 Kuartal 3: tumbuh 3%\nMeleset 2 kuartal berturut-turut\nSebabnya: biaya bahan baku naik\nAngka asli: Rp412 miliar, tahun lalu Rp400 miliar\n🔗 Laporan keuangan, hal. 7",
+  "⚠️ TANDA BAHAYA: MNOP\n📄 Jenis: rights issue\n➗ Saham baru 25% dari yang beredar sekarang\n⏳ Batas ikut: 14 Januari\nArtinya: kalau tidak ikut beli, porsimu mengecil\n🔗 Keterbukaan informasi, hal. 2",
+  "🚪 KONDISI JUAL TERJADI: NOPQ\n🎯 Kondisimu: \"utang di atas 2x modal\"\n📄 Laporan tahunan: 2,3x modal\nAngka asli: utang Rp4,6 triliun, modal Rp2 triliun\n🔗 Laporan keuangan, hal. 5\nKeputusan jual tetap di kamu"
+ ],
+ "2-berita-berdampak": [
+  "📰 RUPIAH MELEMAH 3% BULAN INI\n🔗 Sumber berita"
+ ],
+ "3-rekap-mingguan": [
+  "📋 REKAP MINGGU INI\n12 saham dipantau: 9 aman, 2 perlu dicek, 1 alasan rusak\n🗓️ Agenda minggu depan: laporan keuangan ABCD",
+  "📊 RAPOR BOT, sebulan sekali\nSetelah 6 bulan: 5 dari 8 alarm tepat\nSetelah 12 bulan: 2 dari 3 alarm tepat\nTepat = sahamnya tertinggal dari IHSG",
+  "12 SAHAM DIPANTAU\n🔴 Alasan rusak (1)\nABCD\n🟡 Perlu dicek (2)\nIJKL, MNOP\n🟢 Aman (9)\nEFGH, QRST, UVWX, BCDE, FGHI, JKLM, NOPQ, RSTU, VWXY"
+ ],
+ "4-tambah-saham": [
+  "🎯 Kenapa kamu beli ABCD?\nTulis maksimal 3 alasan yang bisa diukur.\nContoh: laba tumbuh di atas 10%",
+  "🚪 Kondisi apa yang akan membuat kamu menjual? Tulis satu saja.",
+  "💼 Punya berapa lot, dan beli di harga berapa?\nDipakai untuk porsi sektor dan hasilmu di rekap.\nTidak wajib. Ketik lewati kalau tidak mau isi.",
+  "✅ ABCD mulai dipantau\n3 alasan beli tersimpan\n1 kondisi jual tersimpan\nTidak ikut dihitung di porsi sektor dan hasil",
+  "🗑️ QRST berhenti dipantau."
+ ],
+ "5-cek-satu-saham": [
+  "🎯 Alasan beli: 2 dari 3 masih aman\n❌ Laba tumbuh di atas 10%, meleset 2 kuartal\n✅ ROE di atas 15%\n✅ Dividen dibagi tiap tahun\n🚪 Kondisi jual: belum terjadi\n🤝 Janji manajemen: target laba tercapai 2 dari 5 tahun terakhir\n🛡️ Tanda bahaya: tidak ada"
+ ],
+ "6-keluar-broker-zombie": [
+  "🚪 JUAL ABCD Rp50 JUTA\nPerkiraan harga tertekan: sekitar 2%\nVolume harian: Rp200 juta\nJualanmu: 25% dari volume\n🟧🟧⬜⬜⬜⬜⬜⬜",
+  "🏦 RAPOR BROKER XX DI ABCD\nAkumulasi 5 kali sejak Januari 2025\nSetelah 3 bulan: 3 kali naik, 2 kali tidak\nRata-rata: +4%\n🟩🟩🟩⬜⬜\n⚠️ Data masih sedikit, jangan jadi patokan",
+  "🧟 BANDAR ZOMBIE AKTIF (2)\nEFGH, broker XX\nBangun setelah 8 bulan, 18% dari volume\nUVWX, broker YY\nBangun setelah 11 bulan, 12% dari volume\n⚠️ Untuk diselidiki, bukan sinyal beli"
+ ],
+ "7-perlu-dicek-dan-zombie": [
+  "🟡 PERLU DICEK: ABCD\n🎯 Alasanmu: \"laba tumbuh di atas 10%\"\n📉 Kuartal 2: tumbuh 4%\nBaru meleset 1 kuartal, jadi belum dianggap rusak\n🔗 Laporan keuangan, hal. 7",
+  "🟡 PERLU DICEK: IJKL\n🤔 Bot tidak yakin dengan angka labanya\nDi tabel Rp210 miliar, di penjelasan Rp201 miliar\n🔗 Cek sendiri di hal. 12",
+  "🧟 BANDAR ZOMBIE BANGUN: EFGH\nBroker XX aktif lagi setelah 8 bulan\nTerakhir aktif: naik 22% dalam 2 bulan, lalu turun 30%\n🗂️ Riwayat data sejak Januari 2025\n⚠️ Untuk diselidiki, bukan sinyal beli"
+ ],
+ "8-cek-saham-komoditas": [
+  "🎯 Alasan beli: 2 dari 2 masih aman\n✅ Utang di bawah 0,5x modal\n✅ Dividen dibagi tiap tahun\n⛏️ Saham komoditas: dinilai dari PBV, bukan PER\n🚪 Kondisi jual: belum terjadi\n🤝 Janji manajemen: target produksi tercapai 4 dari 5 tahun terakhir\n🛡️ Tanda bahaya: tidak ada"
+ ]
+}
